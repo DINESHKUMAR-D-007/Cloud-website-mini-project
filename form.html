@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Registration Form</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="auth.js"></script>
+        <style>
+        /* ===== Registration page: premium theme ===== */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+:root {
+    --navy: #0b1f3a;
+    --navy-2: #123560;
+    --blue: #2f80ed;
+    --blue-dark: #1b5fc1;
+    --ice: #eaf3fd;
+    --paper: #f4f7fb;
+    --text: #1c2e45;
+    --muted: #54667d;
+    --line: #dbe5f0;
+    --ok: #1d7a46;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding-bottom: 4rem;
+    font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background:
+        radial-gradient(800px 380px at 90% -5%, rgba(47,128,237,.10), transparent 60%),
+        var(--paper);
+}
+
+/* ---------- Navigation ---------- */
+body nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #071a35, #123d70);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+body nav a.space {
+    display: inline-block;
+    padding: 12px 18px;
+    margin: 0 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+body nav a.space:hover {
+    background: #38bdf8;
+    color: #071a35;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+body nav a.space:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.7);
+    outline-offset: 2px;
+}
+
+/* ---------- Page title ---------- */
+body > h1 {
+    width: min(100% - 2rem, 640px);
+    margin: 2.5rem auto 1.25rem;
+    padding: 2.25rem 2rem;
+    font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    color: #fff;
+    background:
+        radial-gradient(400px 180px at 95% 0%, rgba(47,128,237,.55), transparent 70%),
+        linear-gradient(135deg, var(--navy), var(--navy-2));
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(11,31,58,.22);
+}
+
+/* ---------- Form card ---------- */
+body #registration-form {
+    width: min(100% - 2rem, 640px);
+    margin: 0 auto;
+    padding: 2.25rem 2.25rem 2rem;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(11,31,58,.04), 0 16px 40px rgba(11,31,58,.08);
+}
+
+/* Spacing now comes from margins, so the <br> tags are not needed */
+#registration-form br { display: none; }
+
+/* ---------- Labels ---------- */
+#registration-form label {
+    display: block;
+    min-width: 0;
+    margin: 1.3rem 0 .4rem;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+#registration-form > label:first-child { margin-top: 0; }
+
+/* ---------- Section heading: "Job information" ---------- */
+#registration-form h2 {
+    margin: 2.25rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+
+#registration-form h2 label {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: var(--navy);
+}
+
+/* ---------- Inputs + selects ---------- */
+#registration-form input:not([type="file"]),
+#registration-form select {
+    display: block;
+    width: 100%;
+    padding: .8rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: #f9fbfe;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+#registration-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position:
+        calc(100% - 22px) 52%,
+        calc(100% - 16px) 52%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+#registration-form input::placeholder {
+    color: #8c9bb0;
+}
+
+#registration-form input:hover,
+#registration-form select:hover {
+    border-color: #b9cce2;
+}
+
+#registration-form input:focus,
+#registration-form select:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47,128,237,.18);
+}
+
+/* Show red only after the user has typed something invalid */
+#registration-form input:not(:placeholder-shown):invalid {
+    border-color: #d64545;
+}
+
+/* ---------- File upload ---------- */
+#registration-form input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 1.1rem;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--muted);
+    background: var(--ice);
+    border: 2px dashed #b7d0ef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+
+#registration-form input[type="file"]:hover {
+    border-color: var(--blue);
+    background: #e1eefc;
+}
+
+#registration-form input[type="file"]::file-selector-button {
+    margin-right: 1rem;
+    padding: .55rem 1.1rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+#registration-form input[type="file"]::file-selector-button:hover {
+    background: var(--blue-dark);
+}
+
+/* ---------- Submit button ---------- */
+#registration-form button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(47,128,237,.35);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+#registration-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(47,128,237,.45);
+}
+
+#registration-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+#registration-form button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(47,128,237,.5);
+    outline-offset: 3px;
+}
+
+/* ---------- Success message ---------- */
+#registration-form #form-message {
+    margin: 1.25rem 0 0;
+    font-size: .95rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ok);
+}
+
+#registration-form #form-message:empty {
+    display: none;
+}
+
+#registration-form #form-message:not(:empty) {
+    padding: .9rem 1rem;
+    background: #eaf7f0;
+    border: 1px solid #bfe3cf;
+    border-radius: 12px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    body > h1 { padding: 1.75rem 1.4rem; border-radius: 14px; }
+    body #registration-form { padding: 1.5rem 1.25rem; border-radius: 14px; }
+}
+
+@media (max-width: 768px) {
+    body nav { padding: 15px 5px; }
+    body nav a.space {
+        padding: 8px 10px;
+        margin: 4px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+* {
+    box-sizing: border-box;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: .95rem;
+}
+
+th {
+    color: var(--navy);
+    background-color: var(--ice);
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+.registrations {
+    width: min(100% - 2rem, 1000px);
+    margin: 2rem auto;
+    padding: 1.5rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(11,31,58,.08);
+}
+
+.registrations h1 {
+    margin: 0 0 1rem;
+    color: var(--navy);
+    font-size: 1.5rem;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.registrations input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.registration-popup {
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    z-index: 110;
+    padding: .5rem;
+}
+
+.registration-popup a {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem .85rem;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--blue);
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(11,31,58,.22);
+    white-space: nowrap;
+}
+
+.add-form-icon {
+    display: inline-grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    place-items: center;
+    color: var(--blue-dark);
+    font-size: 1.3rem;
+    line-height: 1;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.registration-popup a:hover,
+.registration-popup a:focus-visible {
+    background: var(--blue-dark);
+}
+
+#registration-status {
+    margin: .8rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+        </style>
+    </head>
+    <body>
+
+        <nav>
+            <a class="space" href="index.html">Home</a>
+            <a class="space" href="about.html">About</a>
+            <a class="space" href="settings.html">Settings</a>
+            <a class="space" href="contact.html">Contact</a>
+            <a class="space" href="form.html">Registration</a>
+            <a class="space" href="location.html"> Location </a>
+            <aside class="registration-popup" aria-label="Registration">
+                <a href="form1.html" aria-label="Add a registration form">
+                    <span class="add-form-icon" aria-hidden="true">+</span>
+                    <span>Add Form</span>
+                </a>
+            </aside>
+         </nav>
+        <main class="registrations">
+            <h1>Registration submissions</h1>
+            <div class="table-container">
+                <table aria-label="Saved registrations">
+                    <thead>
+                        <tr>
+                            <th scope="col">S.NO</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Checked</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrations-body"></tbody>
+                </table>
+            </div>
+            <p id="registration-status" role="status" aria-live="polite"></p>
+        </main>
+        <script src="registrations.js" defer></script>
+    </body>
+</html>

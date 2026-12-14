@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            /* ===== Login page: premium theme ===== */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+:root {
+    --navy: #0b1f3a;
+    --navy-2: #123560;
+    --blue: #2f80ed;
+    --blue-dark: #1b5fc1;
+    --ice: #eaf3fd;
+    --text: #1c2e45;
+    --muted: #54667d;
+    --line: #dbe5f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+
+html body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--navy);
+    background-image:
+        radial-gradient(700px 420px at 12% 8%, rgba(47,128,237,.35), transparent 65%),
+        radial-gradient(600px 420px at 92% 95%, rgba(47,128,237,.22), transparent 65%),
+        linear-gradient(160deg, var(--navy), var(--navy-2));
+    background-attachment: fixed;
+}
+
+html body main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+
+html body main > h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    text-align: center;
+    color: #fff;
+}
+
+
+/* Login form layout */
+html body main form {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: min(100%, 420px);
+    margin: 0;
+    padding: 2.25rem 2rem 2rem;
+    text-align: left;
+    background: #fff;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.35);
+}
+
+
+main form > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #000;
+    text-align: center;
+}
+
+main form > label {
+    color: #000;
+    font-weight: 600;
+}
+
+main form > input,
+.password-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .6rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: #000;
+    font: inherit;
+}
+
+main form > input.input-error,
+.password-row input.input-error {
+    border-color: #dc2626;
+    background-color: #fff5f5;
+}
+
+.field-error {
+    display: none;
+    margin: 0;
+    color: #dc2626;
+    font-size: .875rem;
+}
+
+.field-error:not(:empty) {
+    display: block;
+    padding: .45rem .65rem;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fff5f5;
+}
+
+.password-row {
+    display: flex;
+    gap: .5rem;
+}
+
+.password-row input {
+    flex: 1;
+}
+
+main form button {
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+main form #signupButton {
+    background: #fff;
+    color: var(--blue-dark);
+}
+
+main form #message {
+    margin: .25rem 0 0;
+    color: #000;
+}
+
+@media (max-width: 480px) {
+    html body main form {
+        padding: 1.5rem;
+    }
+}
+        </style>
+    </head>
+    <body>
+            <main>
+            <h1>Login</h1>
+            <form id="loginForm" class="loginForm" novalidate>
+                <h2>Welcome back</h2>
+                <label for="email">Email:</label>
+                <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" aria-describedby="emailError" required>
+                <p id="emailError" class="field-error" aria-live="polite"></p>
+                <label for="password">Password:</label>
+                <div class="password-row">
+                    <input type="password" id="password" name="password" placeholder="Enter password" minlength="8" autocomplete="current-password" aria-describedby="passwordError" required>
+                    <button id="showPasswordButton" type="button" aria-label="Show password">👁️</button>
+                </div>
+                <p id="passwordError" class="field-error" aria-live="polite"></p>
+                <button type="submit">Login</button>
+                <button id="signupButton" type="button">Sign up</button>
+                <p id="message" role="status"></p>
+            </form>
+
+                
+<script>
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const signupButton = document.getElementById("signupButton");
+    const showPasswordButton = document.getElementById("showPasswordButton");
+    const message = document.getElementById("message");
+
+    let emailTouched = false;
+    let passwordTouched = false;
+
+    function clearFieldError(input, errorMessage) {
+        input.classList.remove("input-error");
+        input.removeAttribute("aria-invalid");
+        errorMessage.textContent = "";
+    }
+
+    // Display error without clearing the other field's error
+    function showFieldError(input, errorMessage, text) {
+        input.classList.add("input-error");
+        input.setAttribute("aria-invalid", "true");
+        errorMessage.textContent = text;
+    }
+
+    // Validate email
+    function validateEmail() {
+        if (!emailInput.value.trim()) {
+            showFieldError(
+                emailInput,
+                emailError,
+                "Enter your email address."
+            );
+            return false;
+        }
+
+        if (!emailInput.validity.valid) {
+            showFieldError(
+                emailInput,
+                emailError,
+                "Enter a valid email address."
+            );
+            return false;
+        }
+
+        clearFieldError(emailInput, emailError);
+        return true;
+    }
+
+    // Validate password
+    function validatePassword() {
+        if (!passwordInput.value) {
+            showFieldError(
+                passwordInput,
+                passwordError,
+                "Enter your password."
+            );
+            return false;
+        }
+
+        if (passwordInput.value.length < 8 || !/[A-Z]/.test(passwordInput.value)){
+            showFieldError(
+                passwordInput,
+                passwordError,
+                "Password must be at least 8 characters,upper case characters"
+            );
+            return false;
+        }
+
+        clearFieldError(passwordInput, passwordError);
+        return true;
+    }
+
+    // Email input event
+    emailInput.addEventListener("input", function () {
+        if (emailTouched) {
+            validateEmail();
+        }
+    });
+
+    // Password input event
+    passwordInput.addEventListener("input", function () {
+        if (passwordTouched) {
+            validatePassword();
+        }
+    });
+
+    // Email blur event
+    emailInput.addEventListener("blur", function () {
+        emailTouched = true;
+        validateEmail();
+    });
+
+    // Password blur event
+    passwordInput.addEventListener("blur", function () {
+        passwordTouched = true;
+        validatePassword();
+    });
+
+    // Show / hide password
+    showPasswordButton.addEventListener("click", function () {
+        const isPasswordHidden = passwordInput.type === "password";
+
+        passwordInput.type = isPasswordHidden ? "text" : "password";
+
+        showPasswordButton.setAttribute(
+            "aria-label",
+            isPasswordHidden ? "Hide password" : "Show password"
+        );
+    });
+
+    // Login form submission
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        message.textContent = "";
+
+        emailTouched = true;
+        passwordTouched = false;
+        clearFieldError(passwordInput, passwordError);
+
+        // Validate the email before checking the password.
+        const emailIsValid = validateEmail();
+        if (!emailIsValid) {
+            return;
+        }
+
+        // Read saved accounts
+        const accounts = JSON.parse(
+            localStorage.getItem("accounts") || "{}"
+        );
+
+        // Check whether account exists
+        if (!Object.prototype.hasOwnProperty.call(accounts, email)) {
+            showFieldError(
+                emailInput,
+                emailError,
+                "Account not found. Sign up to create an account."
+            );
+            return;
+        }
+
+        passwordTouched = true;
+        if (!validatePassword()) {
+            return;
+        }
+
+        // Check whether password is correct
+        if (accounts[email] !== password) {
+            showFieldError(
+                passwordInput,
+                passwordError,
+                "Incorrect password."
+            );
+            return;
+        }
+
+        // Login successful
+        message.textContent = "Login successful!";
+
+        sessionStorage.setItem("isLoggedIn", "true");
+
+        window.location.href = "index.html";
+    });
+
+    // Open signup page with the typed email
+    signupButton.addEventListener("click", function () {
+        const email = encodeURIComponent(emailInput.value.trim());
+
+        window.location.href = "signup.html?email=" + email;
+    });
+</script>
+</body>
+</html>

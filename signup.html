@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Sign Up</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <style>
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+:root {
+    --navy: #0b1f3a;
+    --navy-2: #123560;
+    --blue: #2f80ed;
+    --blue-dark: #1b5fc1;
+    --ice: #eaf3fd;
+    --text: #1c2e45;
+    --muted: #54667d;
+    --line: #dbe5f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--navy);
+    background-image:
+        radial-gradient(700px 420px at 88% 6%, rgba(47,128,237,.35), transparent 65%),
+        radial-gradient(600px 420px at 8% 95%, rgba(47,128,237,.22), transparent 65%),
+        linear-gradient(160deg, var(--navy), var(--navy-2));
+    background-attachment: fixed;
+}
+
+
+html body > h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: #fff;
+}
+
+/* ---------- Card ----------
+  
+   sit on the same row. */
+html body > form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: .6rem;
+    width: min(100%, 420px);
+    margin: 0;
+    padding: 2.25rem 2rem 2rem;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.35);
+}
+
+/* Spacing comes from margins, so <br> tags are hidden */
+body > form br { display: none; }
+
+
+body > form > label,
+body > form > input[type="email"],
+body > form > button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
+
+body > form > label {
+    margin: 0 0 .4rem;
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--navy);
+}
+
+body > form > label[for="password"] {
+    margin-top: 1.25rem;
+}
+
+/* ---------- Inputs ---------- */
+body > form input {
+    width: 100%;
+    min-width: 0;
+    padding: .85rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    color: var(--text);
+    background: #f9fbfe;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+body > form input::placeholder { color: #8c9bb0; }
+
+body > form input:hover { border-color: #b9cce2; }
+
+body > form input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47,128,237,.18);
+}
+
+/* ---------- Eye (show password) button ---------- */
+body > form button[type="button"] {
+    width: 3.1rem;
+    padding: 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    background: var(--ice);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+}
+
+body > form button[type="button"]:hover {
+    background: #dcebfb;
+    border-color: #b9cce2;
+}
+
+/* ---------- Sign Up button ---------- */
+body > form button[type="submit"] {
+    margin-top: 1.75rem;
+    padding: 1rem 1.5rem;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(47,128,237,.38);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+body > form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(47,128,237,.5);
+}
+
+body  form button[type="submit"]:active { transform: translateY(0); }
+
+body > form button:focus-visible {
+    outline: 3px solid rgba(47,128,237,.5);
+    outline-offset: 3px;
+}
+
+html body > #message {
+    width: min(100%, 420px);
+    margin: 1.1rem 0 0;
+    padding: .8rem 1rem;
+    font-size: .92rem;
+    font-weight: 600;
+    text-align: center;
+    color: #e6f0ff;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+}
+
+body > #message:empty { display: none; }
+
+/* ---------- "Already have an account?" ---------- */
+body > .account-login {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.account-login p {
+    margin: 0 0 .15rem;
+    font-size: .95rem;
+    color: #b9cbe3;
+}
+
+.account-login a {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 1px;
+    transition: color .2s, border-color .2s;
+}
+
+.account-login a:hover {
+    color: #bcd8ff;
+    border-color: #bcd8ff;
+}
+
+.account-login a:focus-visible {
+    outline: 3px solid rgba(47,128,237,.6);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    html body > form {
+        padding: 1.75rem 1.25rem 1.5rem;
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+    </style>
+    <body>
+        <h1 style = "text-align: center;">Sign Up</h1>
+        <form  style = "text-align: center;" id="signupForm">
+            <label  for="email">Email:</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" required><br><br>
+            <label  for="password">Password:</label>
+            <input id="password" name="password" type="password" placeholder="Create a strong password" minlength="8" title="Use at least 8 characters">
+            <button type="button" onclick="
+                const p = document.getElementById('password');
+                p.type = p.type === 'password' ? 'text' : 'password'">👁️</button><br>
+                <br>
+    
+            <button type = "submit">Sign Up</button>
+        </form>
+        <p id="message" role="status" style="text-align: center;"></p>
+        <div class="account-login">
+            <p>Already have an account?</p>
+            <a id="loginLink" href="login.html">Log in</a>
+        </div>
+        <script>
+            const signupForm = document.getElementById("signupForm");
+            const signupEmail = document.getElementById("email");
+            const loginLink = document.getElementById("loginLink");
+            const requestedEmail = new URLSearchParams(window.location.search).get("email");
+
+            if (requestedEmail) {
+                signupEmail.value = requestedEmail;
+            }
+
+            signupForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+                const email = signupEmail.value.trim();
+                const password = document.getElementById("password").value;
+                const message = document.getElementById("message");
+                const accounts = JSON.parse(localStorage.getItem("accounts")) || {};
+                loginLink.href = "login.html?email=" + encodeURIComponent(email);
+
+                if (password.length < 8 || !/[A-Z]/.test(password)) {
+                    message.textContent = "Password must be at least 8 characters,uppercase character";
+                    return;
+                }
+
+
+                if (accounts[email]) {
+                    message.textContent = "An account with this email already exists. Please log in.";
+                    return;
+                }
+
+                accounts[email] = password;
+                localStorage.setItem("accounts", JSON.stringify(accounts));
+                message.textContent = "Account created. You can now log in.";
+            });
+        </script>
+    </body>
+</html>

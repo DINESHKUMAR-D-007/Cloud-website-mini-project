@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form 1 - Registration</title>
+    <script src="auth.js"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+        :root {
+            --navy: #0b1f3a;
+            --navy-2: #123560;
+            --blue: #2f80ed;
+            --blue-dark: #1b5fc1;
+            --paper: #f4f7fb;
+            --text: #1c2e45;
+            --muted: #54667d;
+            --line: #dbe5f0;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(800px 380px at 90% -5%, rgba(47,128,237,.10), transparent 60%),
+                var(--paper);
+        }
+
+        nav {
+            padding: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #071a35, #123d70);
+        }
+
+        nav a {
+            display: inline-block;
+            margin: .25rem;
+            padding: .6rem .9rem;
+            color: #fff;
+            font-size: .9rem;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        nav a:hover, nav a:focus-visible { background: #2f80ed; }
+
+        main {
+            width: min(100% - 2rem, 600px);
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 16px 40px rgba(11,31,58,.08);
+        }
+
+        h1 {
+            margin: 0 0 .4rem;
+            color: var(--navy);
+            font-size: clamp(1.6rem, 5vw, 2rem);
+        }
+
+        main > p { margin: 0 0 1.5rem; color: var(--muted); }
+
+        form { display: grid; gap: .55rem; }
+
+        label { margin-top: .55rem; color: var(--navy); font-weight: 700; }
+
+        input {
+            width: 100%;
+            min-height: 46px;
+            padding: .7rem .85rem;
+            color: var(--text);
+            font: inherit;
+            background: #f9fbfe;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(47,128,237,.18);
+        }
+
+        button {
+            min-height: 48px;
+            margin-top: 1rem;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+            border: 0;
+            border-radius: 11px;
+            cursor: pointer;
+        }
+
+        button:hover { filter: brightness(.95); }
+
+        #form-message {
+            min-height: 1.5rem;
+            margin: .5rem 0 0;
+            color: #a12626;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 480px) { main { padding: 1.4rem; } }
+    </style>
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="form.html">Registration table</a>
+    </nav>
+    <main>
+        <h1>Form 1 registration</h1>
+        <p>Enter your details below. Your submission will be saved in the registration table.</p>
+        <form id="registration-form">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="name" type="text" autocomplete="name" required>
+
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+
+            <button type="submit">Submit registration</button>
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+    <script src="registrations.js" defer></script>
+</body>
+</html>

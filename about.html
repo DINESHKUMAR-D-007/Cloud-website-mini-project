@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> ABOUT US</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <script src="auth.js"></script>
+    <style>
+    /* ===== About page: premium theme ===== */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+:root {
+    --navy: #0b1f3a;
+    --navy-2: #123560;
+    --blue: #2f80ed;
+    --ice: #eaf3fd;
+    --paper: #f5f8fc;
+    --text: #1c2e45;
+    --muted: #54667d;
+    --line: #dbe5f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding-bottom: 4rem;
+    font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background:
+        radial-gradient(900px 400px at 85% -5%, rgba(47,128,237,.10), transparent 60%),
+        var(--paper);
+}
+
+/* ---------- Navigation ---------- */
+body nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #071a35, #123d70);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+body nav a.space {
+    display: inline-block;
+    padding: 12px 18px;
+    margin: 0 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+body nav a.space:hover {
+    background: #38bdf8;
+    color: #071a35;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+body nav a.space:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.7);
+    outline-offset: 2px;
+}
+
+/* ---------- Hero title ---------- */
+body > h1:first-of-type {
+    width: min(100% - 2rem, 860px);
+    margin: 2.5rem auto 0;
+    padding: 3.5rem 2.25rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    color: #fff;
+    background:
+        radial-gradient(500px 220px at 90% 0%, rgba(47,128,237,.55), transparent 70%),
+        linear-gradient(135deg, var(--navy), var(--navy-2));
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(11,31,58,.22);
+}
+
+body > hr { display: none; }
+
+/* ---------- Section headings ---------- */
+body > h1:not(:first-of-type) {
+    width: min(100% - 2rem, 860px);
+    margin: 2.75rem auto .9rem;
+    padding-left: .9rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--navy);
+    border-left: 4px solid var(--blue);
+}
+
+/* ---------- Content cards (the <p1>..<p5> blocks) ---------- */
+p1, p2, p3, p4, p5 {
+    display: block;
+    width: min(100% - 2rem, 860px);
+    margin: 0 auto;
+    padding: 1.6rem 1.9rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(11,31,58,.04), 0 10px 28px rgba(11,31,58,.06);
+}
+
+/* The <h2> inside each card is body text, not a heading */
+p1 > h2, p2 > h2, p3 > h2, p4 > h2, p5 > h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+/* ---------- Lists ---------- */
+p1 ul, p2 ul, p3 ul, p4 ul, p5 ul,
+p1 ol, p2 ol, p3 ol, p4 ol, p5 ol {
+    margin: 0;
+    padding-left: 1.3rem;
+}
+
+p1 li, p2 li, p3 li, p4 li, p5 li {
+    margin: .45rem 0;
+    padding-left: .35rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+p1 li::marker, p5 li::marker { color: var(--blue); font-size: 1.1em; }
+p4 li::marker { color: var(--blue); font-weight: 800; }
+
+/* First card (welcome) gets a quiet accent edge */
+p1 {
+    border-top: 4px solid var(--blue);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    body > h1:first-of-type { padding: 2.25rem 1.4rem; border-radius: 14px; }
+    p1, p2, p3, p4, p5 { padding: 1.25rem 1.2rem; }
+}
+
+@media (max-width: 768px) {
+    body nav { padding: 15px 5px; }
+    body nav a.space {
+        padding: 8px 10px;
+        margin: 4px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+    </style>
+    <body>
+        <nav id = "heading">
+            <a class="space" href="index.html" title="Home">Home</a>
+            <a class="space" href="About.html" title="About">About</a>
+            <a class="space" href="Settings.html" title="Settings">Settings</a>
+            <a class="space" href="contact.html" title="Contact">Contact</a>
+            <a class="space" href="form.html" title="Registration">Registration</a>
+            <a class = "space" href="location.html" title="our location">Location </a>
+    
+        </nav>
+        <h1> About Us - Cloud Way Computing</h1><hr>
+        <p1><h2>
+        <ul>
+        <li>Welcome to Cloud Way Computing!</li>
+        <li>We are passionate about technology and innovation.</li>
+        <li>Our goal is to make technology simple and useful for everyone.</li>
+        </ul> </h2></p1>
+        <h1> Our mission  </h1>
+        <p2><h2>
+        To provide innovative technology solutions and help people explore the digital world through modern computing technologies.
+        </h2></p2>
+        <h1>Our Vision </h1>
+        <p3><h2>
+        To become a trusted technology platform by delivering quality, creativity, and reliable digital solutions
+        </h2></p3>
+        <h1> What We Do </h1>
+        <p4><h2>
+            <ol><dl>
+            <dd><li>Cloud Computing Solutions</li></dd>
+            <dd><li>Web Development</li></dd>
+            <dd><li>Software Development</li></dd>
+            <dd><li>Technology Consulting</li></dd>
+            <dd><li>Innovation</li></dd>
+            </ol></dl>
+        </dl>
+        </h2></p4>
+        <h1> Why Choose Us? </h1>
+        <p5><h2>
+            <ul><dl>
+            <dd><li>We believe in innovation</li></dd>
+            <dd><li> simplicity</li></dd>
+            <dd><li> continuous learning</li></dd>
+            <dd><li> customer satisfaction</li></dd>
+            </h2></p5>
+
+
+
+
+
+
+    </body>
+</html>

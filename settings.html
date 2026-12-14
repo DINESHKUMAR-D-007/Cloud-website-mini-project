@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Settings </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <script src="auth.js"></script>
+    <style>
+        /* ===== Settings page: premium theme ===== */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap");
+
+:root {
+    --navy: #0b1f3a;
+    --navy-2: #123560;
+    --blue: #2f80ed;
+    --ice: #eaf3fd;
+    --paper: #f4f7fb;
+    --text: #1c2e45;
+    --muted: #54667d;
+    --line: #e3eaf3;
+    --row: 2.6rem;            /* height of each settings row */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding-bottom: 4rem;
+    font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(800px 380px at 10% -5%, rgba(47,128,237,.10), transparent 60%),
+        var(--paper);
+}
+
+/* ---------- Navigation ---------- */
+body nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #071a35, #123d70);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+body nav a.space {
+    display: inline-block;
+    padding: 12px 18px;
+    margin: 0 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+body nav a.space:hover {
+    background: #38bdf8;
+    color: #071a35;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+body nav a.space:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.7);
+    outline-offset: 2px;
+}
+
+/* ---------- Page title ---------- */
+body > h1:first-of-type {
+    width: min(100% - 2rem, 760px);
+    margin: 2.5rem auto 0;
+    padding: 2.75rem 2rem;
+    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    color: #fff;
+    background:
+        radial-gradient(420px 200px at 95% 0%, rgba(47,128,237,.55), transparent 70%),
+        linear-gradient(135deg, var(--navy), var(--navy-2));
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(11,31,58,.22);
+}
+
+body > br { display: none; }
+
+/* ---------- Section headings ---------- */
+body > h1:not(:first-of-type) {
+    width: min(100% - 2rem, 760px);
+    margin: 2.5rem auto .8rem;
+    padding-left: .9rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--navy);
+    border-left: 4px solid var(--blue);
+}
+
+/* ---------- Settings cards ----------
+   Each line (separated by <br>) becomes one row with a divider,
+   so it reads like a real settings list. */
+body p1, body p2, body p3, body p4 {
+    display: block;
+    width: min(100% - 2rem, 760px);
+    margin: 0 auto;
+    padding: 1.1rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: var(--row);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(11,31,58,.04), 0 10px 28px rgba(11,31,58,.06);
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent calc(var(--row) - 1px),
+            var(--line) calc(var(--row) - 1px),
+            var(--line) var(--row)
+        ),
+        #fff;
+    background-origin: content-box, border-box;
+    background-clip: content-box, border-box;
+}
+
+/* Language list: slightly softer, it is a choice list */
+body p3 {
+    color: var(--navy-2);
+    font-weight: 700;
+}
+
+/* Help & Support: tinted card so it stands apart */
+body p4 {
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent calc(var(--row) - 1px),
+            #d3e2f5 calc(var(--row) - 1px),
+            #d3e2f5 var(--row)
+        ),
+        var(--ice);
+    background-origin: content-box, border-box;
+    background-clip: content-box, border-box;
+    border-color: #cfe0f5;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    body > h1:first-of-type { padding: 2rem 1.3rem; border-radius: 14px; }
+    body p1, body p2, body p3, body p4 { padding: 1rem 1.2rem; }
+}
+
+@media (max-width: 768px) {
+    body nav { padding: 15px 5px; }
+    body nav a.space {
+        padding: 8px 10px;
+        margin: 4px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+    </style>
+    <body>
+        <nav id = "heading">
+            <a class="space" href="index.html" title="Home">Home</a>
+            <a class="space" href="About.html" title="About">About</a>
+            <a class="space" href="Settings.html" title="settings">settings</a>
+            <a class="space" href="contact.html" title="contact">contact</a>
+            <a class="space" href="form.html" title="Registration">Registration</a>
+        
+            
+
+        </nav>
+        <h1> Account Settings</h1><br>
+        <p1>
+            Username:<br>
+            Email Address:<br>
+            Profile Information:<br>
+            Change Password:
+        </p1>
+        <h1> Notifications </h1>
+        <p2>
+            New Updates:<br>
+            Product Announcements :<br>
+            Email Notifications:<br>
+            Promotional Offers:
+        </p2>
+        <h1> Language Preferences </h1>
+        <p3>
+            *English<br>
+            *Tamil<br>
+            *Hindi
+        </p3>
+        <h1> Help & Support </h1>
+        <p4>
+            Frequently Asked Questions ?<br>
+            Contact Support:<br>
+            Report a Problem:<br>
+            Feedback:<br>
+        </p4>
+    </body>
+</html>
